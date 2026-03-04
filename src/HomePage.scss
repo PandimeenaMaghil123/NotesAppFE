@@ -1,0 +1,196 @@
+// .notes-home-actions
+// {
+//     border: 1px solid black;
+//     width: 20rem;
+//     padding: 20px;
+// }
+
+
+/* Color Variables */
+$primary-color: #2563eb;
+$primary-hover: #1d4ed8;
+$secondary-color: #10b981;
+$secondary-hover: #059669;
+$text-main: #1f2937;
+$text-muted: #6b7280;
+$bg-light: #f9fafb;
+$border-color: #e5e7eb;
+
+.notes-home {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  color: $text-main;
+
+  &-header {
+    margin-bottom: 2rem;
+    border-bottom: 2px solid $bg-light;
+    padding-bottom: 1rem;
+
+    .notes-home-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #111827;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+  }
+
+  /* Creation Actions Banner */
+  &-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    padding: 1.5rem 2rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    border: 1px solid $border-color;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+
+    .actions-content {
+      h3 {
+        margin: 0 0 0.25rem 0;
+        font-size: 1.25rem;
+        color: #111827;
+      }
+      p {
+        margin: 0;
+        color: $text-muted;
+        font-size: 0.9rem;
+      }
+    }
+
+    .button-group {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &.btn-primary {
+        background-color: $primary-color;
+        color: white;
+        &:hover { background-color: $primary-hover; }
+      }
+
+      &.btn-secondary {
+        background-color: $secondary-color;
+        color: white;
+        &:hover { background-color: $secondary-hover; }
+      }
+    }
+  }
+}
+
+/* Table Design */
+.table-container {
+  overflow-x: auto;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid $border-color;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.notes-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+
+  th {
+    background-color: $bg-light;
+    color: $text-muted;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid $border-color;
+
+    &.actions-column {
+      text-align: right;
+    }
+  }
+
+  td {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid $border-color;
+    vertical-align: middle;
+    color: #374151;
+
+    &.font-medium {
+      font-weight: 600;
+      color: #111827;
+    }
+
+    &.notes-text {
+      white-space: normal; /* Allows long notes to wrap */
+      min-width: 250px;
+      color: $text-muted;
+    }
+  }
+
+  tbody tr {
+    transition: background-color 0.15s ease;
+    &:hover { background-color: $bg-light; }
+    &:last-child td { border-bottom: none; } /* Removes border from last row */
+  }
+}
+
+/* Badges & Micro-elements */
+.badge {
+  background-color: #f3f4f6;
+  color: #4b5563;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 3rem !important;
+  color: $text-muted;
+  font-style: italic;
+}
+
+/* Row Action Buttons */
+.action-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+
+  .action-btn {
+    padding: 0.4rem 0.8rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s ease, background-color 0.2s ease;
+
+    &:hover { opacity: 0.85; }
+
+    &.edit { 
+      background-color: #eff6ff; 
+      color: #2563eb; 
+    }
+    &.duplicate { 
+      background-color: #f3f4f6; 
+      color: #4b5563; 
+    }
+    &.delete { 
+      background-color: #fef2f2; 
+      color: #dc2626; 
+    }
+  }
+}
